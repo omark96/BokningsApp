@@ -1,0 +1,15 @@
+﻿using Entities;
+using Microsoft.EntityFrameworkCore;
+using Services.Interfaces;
+
+namespace EFCore.Repositories;
+
+public class RoomRepository(BookingDBContext context) : IRoomRepository
+{
+    public async Task<Room?> GetRoomAsync(int id)
+    {
+        return await context.Rooms
+            .Include(r => r.Bookings)
+            .FirstOrDefaultAsync(r => r.Id == id);
+    }
+}
