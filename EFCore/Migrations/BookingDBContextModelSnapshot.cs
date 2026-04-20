@@ -37,13 +37,58 @@ namespace EFCore.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Bookers", (string)null);
+                    b.ToTable("Bookers");
 
                     b.HasData(
                         new
                         {
                             Id = 1,
                             Name = "Olle"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Anna"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Erik"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Maria"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "Johan"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Name = "Eva"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Name = "Karl"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Name = "Karin"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Name = "Anders"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Name = "Lena"
                         });
                 });
 
@@ -67,15 +112,218 @@ namespace EFCore.Migrations
 
                     b.HasIndex("RoomId");
 
-                    b.ToTable("Bookings", (string)null);
+                    b.ToTable("Bookings");
 
                     b.HasData(
                         new
                         {
                             Id = 1,
-                            Date = new DateOnly(2026, 1, 1),
+                            Date = new DateOnly(2026, 4, 1),
                             BookerId = 1,
                             RoomId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Date = new DateOnly(2026, 4, 2),
+                            BookerId = 2,
+                            RoomId = 2
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Date = new DateOnly(2026, 4, 3),
+                            BookerId = 3,
+                            RoomId = 3
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Date = new DateOnly(2026, 4, 4),
+                            BookerId = 4,
+                            RoomId = 4
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Date = new DateOnly(2026, 4, 5),
+                            BookerId = 5,
+                            RoomId = 5
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Date = new DateOnly(2026, 4, 6),
+                            BookerId = 6,
+                            RoomId = 6
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Date = new DateOnly(2026, 4, 7),
+                            BookerId = 7,
+                            RoomId = 7
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Date = new DateOnly(2026, 4, 8),
+                            BookerId = 8,
+                            RoomId = 8
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Date = new DateOnly(2026, 4, 9),
+                            BookerId = 9,
+                            RoomId = 9
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Date = new DateOnly(2026, 4, 10),
+                            BookerId = 10,
+                            RoomId = 10
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Date = new DateOnly(2026, 4, 11),
+                            BookerId = 1,
+                            RoomId = 2
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Date = new DateOnly(2026, 4, 12),
+                            BookerId = 2,
+                            RoomId = 3
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Date = new DateOnly(2026, 4, 13),
+                            BookerId = 3,
+                            RoomId = 4
+                        },
+                        new
+                        {
+                            Id = 14,
+                            Date = new DateOnly(2026, 4, 14),
+                            BookerId = 4,
+                            RoomId = 5
+                        },
+                        new
+                        {
+                            Id = 15,
+                            Date = new DateOnly(2026, 4, 15),
+                            BookerId = 5,
+                            RoomId = 6
+                        },
+                        new
+                        {
+                            Id = 16,
+                            Date = new DateOnly(2026, 4, 16),
+                            BookerId = 6,
+                            RoomId = 7
+                        },
+                        new
+                        {
+                            Id = 17,
+                            Date = new DateOnly(2026, 4, 17),
+                            BookerId = 7,
+                            RoomId = 8
+                        },
+                        new
+                        {
+                            Id = 18,
+                            Date = new DateOnly(2026, 4, 18),
+                            BookerId = 8,
+                            RoomId = 9
+                        },
+                        new
+                        {
+                            Id = 19,
+                            Date = new DateOnly(2026, 4, 19),
+                            BookerId = 9,
+                            RoomId = 10
+                        },
+                        new
+                        {
+                            Id = 20,
+                            Date = new DateOnly(2026, 4, 20),
+                            BookerId = 10,
+                            RoomId = 1
+                        },
+                        new
+                        {
+                            Id = 21,
+                            Date = new DateOnly(2026, 4, 21),
+                            BookerId = 1,
+                            RoomId = 3
+                        },
+                        new
+                        {
+                            Id = 22,
+                            Date = new DateOnly(2026, 4, 22),
+                            BookerId = 2,
+                            RoomId = 4
+                        },
+                        new
+                        {
+                            Id = 23,
+                            Date = new DateOnly(2026, 4, 23),
+                            BookerId = 3,
+                            RoomId = 5
+                        },
+                        new
+                        {
+                            Id = 24,
+                            Date = new DateOnly(2026, 4, 24),
+                            BookerId = 4,
+                            RoomId = 6
+                        },
+                        new
+                        {
+                            Id = 25,
+                            Date = new DateOnly(2026, 4, 25),
+                            BookerId = 5,
+                            RoomId = 7
+                        },
+                        new
+                        {
+                            Id = 26,
+                            Date = new DateOnly(2026, 4, 26),
+                            BookerId = 6,
+                            RoomId = 8
+                        },
+                        new
+                        {
+                            Id = 27,
+                            Date = new DateOnly(2026, 4, 27),
+                            BookerId = 7,
+                            RoomId = 9
+                        },
+                        new
+                        {
+                            Id = 28,
+                            Date = new DateOnly(2026, 4, 28),
+                            BookerId = 8,
+                            RoomId = 10
+                        },
+                        new
+                        {
+                            Id = 29,
+                            Date = new DateOnly(2026, 4, 29),
+                            BookerId = 9,
+                            RoomId = 1
+                        },
+                        new
+                        {
+                            Id = 30,
+                            Date = new DateOnly(2026, 4, 30),
+                            BookerId = 10,
+                            RoomId = 2
                         });
                 });
 
@@ -93,13 +341,58 @@ namespace EFCore.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Rooms", (string)null);
+                    b.ToTable("Rooms");
 
                     b.HasData(
                         new
                         {
                             Id = 1,
                             Name = "Testrum"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Mötesrum A"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Mötesrum B"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Konferensrummet"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "Grupprum 1"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Name = "Grupprum 2"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Name = "Fikarummet"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Name = "Labbet"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Name = "Styrelserummet"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Name = "Aulan"
                         });
                 });
 
