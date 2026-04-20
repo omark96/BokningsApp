@@ -1,4 +1,4 @@
-﻿namespace BokningsApp.Pages;
+﻿namespace BokningsApp.Requests;
 
 internal enum RequestAction
 {

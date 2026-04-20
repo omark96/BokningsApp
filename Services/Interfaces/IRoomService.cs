@@ -2,7 +2,8 @@
 
 namespace Services.Interfaces;
 
-internal interface IRoomService
+public interface IRoomService
 {
+    public Task<List<Room>> GetAllRoomsAsync();
     public Task<Room?> GetRoomAsync(int id);
 }

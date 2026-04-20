@@ -1,4 +1,5 @@
-﻿using Entities;
+﻿using BokningsApp.Requests;
+using Entities;
 
 namespace BokningsApp.Pages;
 
@@ -20,7 +21,7 @@ internal class TestPage : Page
         char input = Console.ReadKey(true).KeyChar;
         if (int.TryParse(input.ToString(), out int id))
         {
-            return new PageRequest { Route = "test" };
+            return new MainMenuPageRequest();
         }
         return null;
     }

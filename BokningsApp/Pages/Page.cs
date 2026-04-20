@@ -1,4 +1,6 @@
-﻿namespace BokningsApp.Pages;
+﻿using BokningsApp.Requests;
+
+namespace BokningsApp.Pages;
 
 internal abstract class Page
 {
