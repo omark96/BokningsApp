@@ -8,6 +8,7 @@ internal class BookingConfiguration : IEntityTypeConfiguration<Booking>
 {
     public void Configure(EntityTypeBuilder<Booking> builder)
     {
-        builder.HasKey(b => new { b.Id, b.Date });
+        builder.HasKey(b => b.Id);
+        builder.HasIndex(b => new { b.RoomId, b.Date }).IsUnique();
     }
 }

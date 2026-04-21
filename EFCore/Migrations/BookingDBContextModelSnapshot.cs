@@ -95,22 +95,26 @@ namespace EFCore.Migrations
             modelBuilder.Entity("Entities.Booking", b =>
                 {
                     b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BookerId")
                         .HasColumnType("int");
 
                     b.Property<DateOnly>("Date")
                         .HasColumnType("date");
 
-                    b.Property<int>("BookerId")
-                        .HasColumnType("int");
-
                     b.Property<int>("RoomId")
                         .HasColumnType("int");
 
-                    b.HasKey("Id", "Date");
+                    b.HasKey("Id");
 
                     b.HasIndex("BookerId");
 
-                    b.HasIndex("RoomId");
+                    b.HasIndex("RoomId", "Date")
+                        .IsUnique();
 
                     b.ToTable("Bookings");
 
@@ -118,211 +122,211 @@ namespace EFCore.Migrations
                         new
                         {
                             Id = 1,
-                            Date = new DateOnly(2026, 4, 1),
                             BookerId = 1,
+                            Date = new DateOnly(2026, 4, 1),
                             RoomId = 1
                         },
                         new
                         {
                             Id = 2,
-                            Date = new DateOnly(2026, 4, 2),
                             BookerId = 2,
+                            Date = new DateOnly(2026, 4, 2),
                             RoomId = 2
                         },
                         new
                         {
                             Id = 3,
-                            Date = new DateOnly(2026, 4, 3),
                             BookerId = 3,
+                            Date = new DateOnly(2026, 4, 3),
                             RoomId = 3
                         },
                         new
                         {
                             Id = 4,
-                            Date = new DateOnly(2026, 4, 4),
                             BookerId = 4,
+                            Date = new DateOnly(2026, 4, 4),
                             RoomId = 4
                         },
                         new
                         {
                             Id = 5,
-                            Date = new DateOnly(2026, 4, 5),
                             BookerId = 5,
+                            Date = new DateOnly(2026, 4, 5),
                             RoomId = 5
                         },
                         new
                         {
                             Id = 6,
-                            Date = new DateOnly(2026, 4, 6),
                             BookerId = 6,
+                            Date = new DateOnly(2026, 4, 6),
                             RoomId = 6
                         },
                         new
                         {
                             Id = 7,
-                            Date = new DateOnly(2026, 4, 7),
                             BookerId = 7,
+                            Date = new DateOnly(2026, 4, 7),
                             RoomId = 7
                         },
                         new
                         {
                             Id = 8,
-                            Date = new DateOnly(2026, 4, 8),
                             BookerId = 8,
+                            Date = new DateOnly(2026, 4, 8),
                             RoomId = 8
                         },
                         new
                         {
                             Id = 9,
-                            Date = new DateOnly(2026, 4, 9),
                             BookerId = 9,
+                            Date = new DateOnly(2026, 4, 9),
                             RoomId = 9
                         },
                         new
                         {
                             Id = 10,
-                            Date = new DateOnly(2026, 4, 10),
                             BookerId = 10,
+                            Date = new DateOnly(2026, 4, 10),
                             RoomId = 10
                         },
                         new
                         {
                             Id = 11,
-                            Date = new DateOnly(2026, 4, 11),
                             BookerId = 1,
+                            Date = new DateOnly(2026, 4, 11),
                             RoomId = 2
                         },
                         new
                         {
                             Id = 12,
-                            Date = new DateOnly(2026, 4, 12),
                             BookerId = 2,
+                            Date = new DateOnly(2026, 4, 12),
                             RoomId = 3
                         },
                         new
                         {
                             Id = 13,
-                            Date = new DateOnly(2026, 4, 13),
                             BookerId = 3,
+                            Date = new DateOnly(2026, 4, 13),
                             RoomId = 4
                         },
                         new
                         {
                             Id = 14,
-                            Date = new DateOnly(2026, 4, 14),
                             BookerId = 4,
+                            Date = new DateOnly(2026, 4, 14),
                             RoomId = 5
                         },
                         new
                         {
                             Id = 15,
-                            Date = new DateOnly(2026, 4, 15),
                             BookerId = 5,
+                            Date = new DateOnly(2026, 4, 15),
                             RoomId = 6
                         },
                         new
                         {
                             Id = 16,
-                            Date = new DateOnly(2026, 4, 16),
                             BookerId = 6,
+                            Date = new DateOnly(2026, 4, 16),
                             RoomId = 7
                         },
                         new
                         {
                             Id = 17,
-                            Date = new DateOnly(2026, 4, 17),
                             BookerId = 7,
+                            Date = new DateOnly(2026, 4, 17),
                             RoomId = 8
                         },
                         new
                         {
                             Id = 18,
-                            Date = new DateOnly(2026, 4, 18),
                             BookerId = 8,
+                            Date = new DateOnly(2026, 4, 18),
                             RoomId = 9
                         },
                         new
                         {
                             Id = 19,
-                            Date = new DateOnly(2026, 4, 19),
                             BookerId = 9,
+                            Date = new DateOnly(2026, 4, 19),
                             RoomId = 10
                         },
                         new
                         {
                             Id = 20,
-                            Date = new DateOnly(2026, 4, 20),
                             BookerId = 10,
+                            Date = new DateOnly(2026, 4, 20),
                             RoomId = 1
                         },
                         new
                         {
                             Id = 21,
-                            Date = new DateOnly(2026, 4, 21),
                             BookerId = 1,
+                            Date = new DateOnly(2026, 4, 21),
                             RoomId = 3
                         },
                         new
                         {
                             Id = 22,
-                            Date = new DateOnly(2026, 4, 22),
                             BookerId = 2,
+                            Date = new DateOnly(2026, 4, 22),
                             RoomId = 4
                         },
                         new
                         {
                             Id = 23,
-                            Date = new DateOnly(2026, 4, 23),
                             BookerId = 3,
+                            Date = new DateOnly(2026, 4, 23),
                             RoomId = 5
                         },
                         new
                         {
                             Id = 24,
-                            Date = new DateOnly(2026, 4, 24),
                             BookerId = 4,
+                            Date = new DateOnly(2026, 4, 24),
                             RoomId = 6
                         },
                         new
                         {
                             Id = 25,
-                            Date = new DateOnly(2026, 4, 25),
                             BookerId = 5,
+                            Date = new DateOnly(2026, 4, 25),
                             RoomId = 7
                         },
                         new
                         {
                             Id = 26,
-                            Date = new DateOnly(2026, 4, 26),
                             BookerId = 6,
+                            Date = new DateOnly(2026, 4, 26),
                             RoomId = 8
                         },
                         new
                         {
                             Id = 27,
-                            Date = new DateOnly(2026, 4, 27),
                             BookerId = 7,
+                            Date = new DateOnly(2026, 4, 27),
                             RoomId = 9
                         },
                         new
                         {
                             Id = 28,
-                            Date = new DateOnly(2026, 4, 28),
                             BookerId = 8,
+                            Date = new DateOnly(2026, 4, 28),
                             RoomId = 10
                         },
                         new
                         {
                             Id = 29,
-                            Date = new DateOnly(2026, 4, 29),
                             BookerId = 9,
+                            Date = new DateOnly(2026, 4, 29),
                             RoomId = 1
                         },
                         new
                         {
                             Id = 30,
-                            Date = new DateOnly(2026, 4, 30),
                             BookerId = 10,
+                            Date = new DateOnly(2026, 4, 30),
                             RoomId = 2
                         });
                 });

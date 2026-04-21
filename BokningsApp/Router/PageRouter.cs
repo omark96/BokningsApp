@@ -20,6 +20,7 @@ internal class PageRouter
             {typeof(DisplayRoomsRequest), typeof(RoomController)},
             {typeof(DisplayBookingsRequest), typeof(BookingController)},
             {typeof(BookingFormRequest), typeof(BookingController)},
+            {typeof(CreateBookingRequest), typeof(BookingController)},
             {typeof(TestPageRequest), typeof(TestController)},
         };
     }

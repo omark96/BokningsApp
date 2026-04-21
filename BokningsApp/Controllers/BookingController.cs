@@ -10,19 +10,43 @@ internal class BookingController : IPageController
 {
     private readonly IWeeklyGridService _weeklyGridService;
     private readonly IRoomService _roomService;
+    private readonly IBookingService _bookingService;
 
-    public BookingController(IWeeklyGridService weeklyGridService, IRoomService roomService)
+    public BookingController(IWeeklyGridService weeklyGridService, IRoomService roomService, IBookingService bookingService)
     {
         _weeklyGridService = weeklyGridService;
         _roomService = roomService;
+        _bookingService = bookingService;
     }
 
     public async Task<RouteResult?> HandleRequest(PageRequest request) => request switch
     {
         DisplayBookingsRequest displayBookingsRequest => await HandleDisplayBookings(displayBookingsRequest),
         BookingFormRequest bookingFormRequest => await HandleBookingForm(bookingFormRequest),
+        CreateBookingRequest createBookingRequest => await HandleCreateBooking(createBookingRequest),
         _ => null
     };
+
+    private async Task<RouteResult?> HandleCreateBooking(CreateBookingRequest request)
+    {
+        int roomId = request.RoomId;
+        DateOnly date = request.Date;
+        string bookerName = request.BookerName;
+        try
+        {
+            Booking? booking = await _bookingService.CreateBookingAsync(roomId, date, bookerName);
+            if (booking == null)
+            {
+                return new PageResult(new ErrorPage(request));
+            }
+            return new PageResult(new BookingConfirmationPage(booking));
+        }
+        catch
+        {
+            return new PageResult(new ErrorPage(request));
+        }
+
+    }
 
     private async Task<RouteResult?> HandleBookingForm(BookingFormRequest request)
     {

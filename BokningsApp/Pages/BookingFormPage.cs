@@ -47,9 +47,7 @@ internal class BookingFormPage : Page
         {
             var nameInput = (TextInput)Form.Items[0];
             _name = nameInput.GetParsedValue() ?? "";
-            Console.Clear();
-            Console.WriteLine(_name);
-            Console.ReadKey();
+            return new CreateBookingRequest(_room.Id, _date, _name);
         }
         ShouldSave = false;
         return null;
