@@ -42,9 +42,9 @@ internal class TestPage : Page
         if (ShouldSave)
         {
             Console.Clear();
-            var nameField = (Input<string>)Form.Items[0];
+            var nameField = (TextInput)Form.Items[0];
             Name = nameField.GetParsedValue();
-            var intField = (Input<int?>)Form.Items[1];
+            var intField = (IntInput)Form.Items[1];
             IntValue = intField.GetParsedValue();
             Console.WriteLine(Name ?? "Invalid");
             Console.WriteLine(IntValue?.ToString() ?? "Invalid");

@@ -1,6 +1,7 @@
 ﻿using BokningsApp.Pages;
 using BokningsApp.Requests;
 using BokningsApp.Router;
+using Entities;
 using Services.Interfaces;
 
 namespace BokningsApp.Controllers;
@@ -8,10 +9,12 @@ namespace BokningsApp.Controllers;
 internal class BookingController : IPageController
 {
     private readonly IWeeklyGridService _weeklyGridService;
+    private readonly IRoomService _roomService;
 
-    public BookingController(IWeeklyGridService weeklyGridService)
+    public BookingController(IWeeklyGridService weeklyGridService, IRoomService roomService)
     {
         _weeklyGridService = weeklyGridService;
+        _roomService = roomService;
     }
 
     public async Task<RouteResult?> HandleRequest(PageRequest request) => request switch
@@ -24,7 +27,12 @@ internal class BookingController : IPageController
     private async Task<RouteResult?> HandleBookingForm(BookingFormRequest request)
     {
         (int roomId, DateOnly date) = request.Data;
-        return new PageResult(new BookingFormPage(roomId, date));
+        Room? room = await _roomService.GetRoomAsync(roomId);
+        if (room == null)
+        {
+            return new PageResult(new ErrorPage(request));
+        }
+        return new PageResult(new BookingFormPage(room, date));
     }
 
     private async Task<RouteResult?> HandleDisplayBookings(DisplayBookingsRequest request)

@@ -65,4 +65,18 @@ internal class Form
                 break;
         }
     }
+    public bool IsAllInputValid()
+    {
+        foreach (var item in Items)
+        {
+            if (item is Input input)
+            {
+                if (!input.IsValidInput())
+                {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
 }

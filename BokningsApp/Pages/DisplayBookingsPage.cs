@@ -62,6 +62,7 @@ internal class DisplayBookingsPage : Page
     }
 
     public override PageRequest? Update()
+
     {
         var input = Console.ReadKey().Key;
         if (_weekSelected)

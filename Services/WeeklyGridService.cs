@@ -70,7 +70,10 @@ public class WeeklyGridService(IRoomRepository roomRepository, IBookingRepositor
             }
             else
             {
-                bookingSlots.Add(new BookingSlotDto());
+                bookingSlots.Add(new BookingSlotDto
+                {
+                    Date = day
+                });
             }
         }
         return bookingSlots;
