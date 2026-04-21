@@ -11,7 +11,8 @@ internal class MainMenuPage : Page
     {
         Menu = new NavMenu([
             new NavOption("Display rooms", new DisplayRoomsRequest()),
-            new NavOption("Display bookings", new DisplayBookingsRequest())
+            new NavOption("Display bookings", new DisplayBookingsRequest()),
+            new NavOption("Test page", new TestPageRequest())
             ]);
     }
 

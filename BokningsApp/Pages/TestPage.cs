@@ -1,27 +1,55 @@
 ﻿using BokningsApp.Requests;
-using Entities;
+using BokningsApp.UIComponents.Form;
 
 namespace BokningsApp.Pages;
 
 internal class TestPage : Page
 {
-    private readonly Room? _room;
-    public TestPage(Room? room)
+    public Form Form { get; set; }
+    public bool ShouldReturn { get; set; }
+    public bool ShouldSave { get; set; }
+    public string? Name { get; set; }
+    public int? IntValue { get; set; }
+    public int? IntValue2 { get; set; }
+
+    public TestPage()
     {
-        _room = room;
+        Form = new([
+            new TextInput("Text input", Name),
+            new IntInput("Int input", IntValue, isRequired: true),
+            new IntInput("Int input 2", IntValue2),
+            ],
+            [
+                new Button("Back", () => ShouldReturn = true),
+                new Button("Save", () => ShouldSave = true)
+            ]
+            );
     }
 
     public override void Draw()
     {
-        Console.WriteLine(_room?.Name ?? "No room found");
+        Form.Draw();
     }
 
     public override PageRequest? Update()
     {
-        char input = Console.ReadKey(true).KeyChar;
-        if (int.TryParse(input.ToString(), out int id))
+        var input = Console.ReadKey();
+        Form.HandleInput(input);
+        if (ShouldReturn)
         {
             return new MainMenuPageRequest();
+        }
+        if (ShouldSave)
+        {
+            Console.Clear();
+            var nameField = (Input<string>)Form.Items[0];
+            Name = nameField.GetParsedValue();
+            var intField = (Input<int?>)Form.Items[1];
+            IntValue = intField.GetParsedValue();
+            Console.WriteLine(Name ?? "Invalid");
+            Console.WriteLine(IntValue?.ToString() ?? "Invalid");
+            Console.ReadKey();
+            ShouldSave = false;
         }
         return null;
     }

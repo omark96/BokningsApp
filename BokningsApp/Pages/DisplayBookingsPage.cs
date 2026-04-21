@@ -66,44 +66,50 @@ internal class DisplayBookingsPage : Page
         var input = Console.ReadKey().Key;
         if (_weekSelected)
         {
-            if (input == ConsoleKey.LeftArrow)
+            switch (input)
             {
-                _dayIndex = int.Max(_dayIndex - 1, 0);
-
+                case ConsoleKey.LeftArrow:
+                    _dayIndex = int.Max(_dayIndex - 1, 0);
+                    break;
+                case ConsoleKey.RightArrow:
+                    _dayIndex = int.Min(_dayIndex + 1, 4);
+                    break;
+                case ConsoleKey.UpArrow:
+                    _roomIndex = int.Max(_roomIndex - 1, 0);
+                    break;
+                case ConsoleKey.DownArrow:
+                    _roomIndex = int.Min(_roomIndex + 1, _grid.Rows.Count - 1);
+                    break;
+                case ConsoleKey.Enter:
+                    if (!SelectedSlot.IsBooked)
+                    {
+                        return new BookingFormRequest(_grid.Rows[_roomIndex].RoomId, SelectedSlot.Date);
+                    }
+                    break;
+                case ConsoleKey.C:
+                    _weekSelected = false;
+                    break;
             }
-            else if (input == ConsoleKey.RightArrow)
-            {
-                _dayIndex = int.Min(_dayIndex + 1, 4);
-            }
-            else if (input == ConsoleKey.UpArrow)
-            {
-                _roomIndex = int.Max(_roomIndex - 1, 0);
-            }
-            else if (input == ConsoleKey.DownArrow)
-            {
-                _roomIndex = int.Min(_roomIndex + 1, _grid.Rows.Count - 1);
-            }
+            return null;
         }
-        else
+        switch (input)
         {
-            if (input == ConsoleKey.C)
-            {
+            case ConsoleKey.C:
                 return new MainMenuPageRequest();
-            }
-            else if (input == ConsoleKey.LeftArrow)
-            {
+
+            case ConsoleKey.LeftArrow:
                 return new DisplayBookingsRequest(_year, _week - 1);
-            }
-            else if (input == ConsoleKey.RightArrow)
-            {
+
+            case ConsoleKey.RightArrow:
                 return new DisplayBookingsRequest(_year, _week + 1);
-            }
-            else if (input == ConsoleKey.Enter)
-            {
+            case ConsoleKey.Enter:
                 _weekSelected = true;
                 _dayIndex = 0;
                 _roomIndex = 0;
-            }
+                break;
+            default:
+                return null;
+
         }
         return null;
     }

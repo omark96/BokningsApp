@@ -6,7 +6,7 @@ namespace BokningsApp.Controllers;
 
 internal class ErrorController : IPageController
 {
-    public async Task<RouteResult> HandleRequest(PageRequest request)
+    public async Task<RouteResult?> HandleRequest(PageRequest request)
     {
         return new PageResult(new ErrorPage(request));
     }

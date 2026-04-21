@@ -17,8 +17,15 @@ internal class BookingController : IPageController
     public async Task<RouteResult?> HandleRequest(PageRequest request) => request switch
     {
         DisplayBookingsRequest displayBookingsRequest => await HandleDisplayBookings(displayBookingsRequest),
+        BookingFormRequest bookingFormRequest => await HandleBookingForm(bookingFormRequest),
         _ => null
     };
+
+    private async Task<RouteResult?> HandleBookingForm(BookingFormRequest request)
+    {
+        (int roomId, DateOnly date) = request.Data;
+        return new PageResult(new BookingFormPage(roomId, date));
+    }
 
     private async Task<RouteResult?> HandleDisplayBookings(DisplayBookingsRequest request)
     {

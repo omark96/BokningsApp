@@ -16,9 +16,11 @@ internal class PageRouter
 
         _routes = new Dictionary<Type, Type>
         {
-            { typeof(MainMenuPageRequest), typeof(MenuController)},
-            {typeof(DisplayRoomsRequest), typeof(RoomController) },
-            {typeof(DisplayBookingsRequest), typeof(BookingController) }
+            {typeof(MainMenuPageRequest), typeof(MenuController)},
+            {typeof(DisplayRoomsRequest), typeof(RoomController)},
+            {typeof(DisplayBookingsRequest), typeof(BookingController)},
+            {typeof(BookingFormRequest), typeof(BookingController)},
+            {typeof(TestPageRequest), typeof(TestController)},
         };
     }
 
