@@ -26,7 +26,8 @@ internal class BookingController : IPageController
 
     private async Task<RouteResult?> HandleBookingForm(BookingFormRequest request)
     {
-        (int roomId, DateOnly date) = request.Data;
+        int roomId = request.RoomId;
+        DateOnly date = request.Date;
         Room? room = await _roomService.GetRoomAsync(roomId);
         if (room == null)
         {
@@ -37,7 +38,8 @@ internal class BookingController : IPageController
 
     private async Task<RouteResult?> HandleDisplayBookings(DisplayBookingsRequest request)
     {
-        (int year, int week) = request.Data;
+        int year = request.Year;
+        int week = request.Week;
         var grid = await _weeklyGridService.GetGridAsync(year, week);
         return new PageResult(new DisplayBookingsPage(grid));
     }

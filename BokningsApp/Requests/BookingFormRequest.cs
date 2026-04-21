@@ -1,8 +1,12 @@
 ﻿namespace BokningsApp.Requests;
 
-internal class BookingFormRequest : PageRequest<(int, DateOnly)>
+internal class BookingFormRequest : PageRequest
 {
-    public BookingFormRequest(int roomId, DateOnly date) : base(RequestAction.Get, "booking-form", (roomId, date))
+    public int RoomId { get; }
+    public DateOnly Date { get; }
+    public BookingFormRequest(int roomId, DateOnly date) : base(RequestAction.Get, "booking-form")
     {
+        RoomId = roomId;
+        Date = date;
     }
 }

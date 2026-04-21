@@ -10,12 +10,3 @@ internal abstract class PageRequest
         Route = route;
     }
 }
-
-internal abstract class PageRequest<T> : PageRequest
-{
-    public T? Data { get; set; }
-    protected PageRequest(RequestAction action, string route, T? data) : base(action, route)
-    {
-        Data = data;
-    }
-}

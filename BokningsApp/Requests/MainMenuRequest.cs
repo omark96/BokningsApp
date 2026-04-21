@@ -6,10 +6,3 @@ internal class MainMenuPageRequest : PageRequest
     {
     }
 }
-
-internal class DisplayUserRequest : PageRequest<int>
-{
-    public DisplayUserRequest(int data) : base(RequestAction.Get, "users", data)
-    {
-    }
-}
