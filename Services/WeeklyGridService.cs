@@ -63,7 +63,7 @@ public class WeeklyGridService(IRoomRepository roomRepository, IBookingRepositor
             {
                 bookingSlots.Add(new BookingSlotDto
                 {
-                    BookerName = booking.Booker.Name,
+                    UserName = booking.User.Name,
                     IsBooked = true,
                     Date = day
                 });

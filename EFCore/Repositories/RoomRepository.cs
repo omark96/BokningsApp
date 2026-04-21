@@ -6,6 +6,12 @@ namespace EFCore.Repositories;
 
 public class RoomRepository(BookingDBContext context) : IRoomRepository
 {
+    public async Task AddRoomAsync(Room room)
+    {
+        await context.Rooms.AddAsync(room);
+        await context.SaveChangesAsync();
+    }
+
     public async Task<List<Room>> GetAllRoomsAsync()
     {
         return await context.Rooms

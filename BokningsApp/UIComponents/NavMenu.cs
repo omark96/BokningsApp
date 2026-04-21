@@ -43,4 +43,21 @@ internal class NavMenu
             _selectedIndex = NavOptions.Count - 1;
         }
     }
+
+    public PageRequest? HandleInput(ConsoleKey key)
+    {
+        if (key == ConsoleKey.UpArrow)
+        {
+            Previous();
+        }
+        else if (key == ConsoleKey.DownArrow)
+        {
+            Next();
+        }
+        else if (key == ConsoleKey.Enter)
+        {
+            return SelectedOption;
+        }
+        return null;
+    }
 }

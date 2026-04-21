@@ -18,7 +18,7 @@ internal class BookingFormPage : Page
         _date = date;
         _room = room;
         Form = new Form([
-            new TextInput("Namn", _name, isRequired: true)
+            new TextInput("Name", _name, isRequired: true)
             ],
             [
                 new Button("Back", () => ShouldReturn = true),
@@ -30,8 +30,8 @@ internal class BookingFormPage : Page
 
     public override void Draw()
     {
-        Console.WriteLine($"Rum: {_room.Name}");
-        Console.WriteLine($"Datum: {_date.ToString()}");
+        Console.WriteLine($"Room: {_room.Name}");
+        Console.WriteLine($"Date: {_date.ToString()}");
         Form.Draw();
     }
 

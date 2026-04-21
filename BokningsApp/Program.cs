@@ -35,6 +35,7 @@ internal class Program
         services.AddTransient<ErrorController>();
         services.AddTransient<RoomController>();
         services.AddTransient<BookingController>();
+        services.AddTransient<AdminController>();
         services.AddTransient<TestController>();
 
         using var serviceProvider = services.BuildServiceProvider();

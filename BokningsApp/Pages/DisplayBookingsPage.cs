@@ -48,7 +48,7 @@ internal class DisplayBookingsPage : Page
                 }
                 if (slot.IsBooked)
                 {
-                    Console.Write($"{slot.BookerName.PadRight(15)}");
+                    Console.Write($"{slot.UserName.PadRight(15)}");
                 }
                 else
                 {

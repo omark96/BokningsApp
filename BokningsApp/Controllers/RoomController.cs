@@ -1,5 +1,7 @@
 ﻿using BokningsApp.Pages;
+using BokningsApp.Pages.Admin;
 using BokningsApp.Requests;
+using BokningsApp.Requests.Admin;
 using BokningsApp.Router;
 using Entities;
 using Services.Interfaces;
@@ -18,8 +20,28 @@ internal class RoomController : IPageController
     public async Task<RouteResult?> HandleRequest(PageRequest request) => request switch
     {
         DisplayRoomsRequest => await HandleDisplayRooms(),
+        ManageRoomsRequest => await HandleManageRooms(),
+        CreateRoomFormRequest => await HandleCreateRoomForm(),
+        CreateRoomRequest createRoomRequest => await HandleCreateRoom(createRoomRequest),
         _ => null
     };
+
+    private async Task<RouteResult?> HandleCreateRoom(CreateRoomRequest request)
+    {
+        string name = request.Name;
+        await _roomService.AddRoomAsync(name);
+        return new RedirectResult(new ManageRoomsRequest());
+    }
+
+    private async Task<RouteResult?> HandleCreateRoomForm()
+    {
+        return new PageResult(new CreateRoomPage());
+    }
+
+    private async Task<RouteResult?> HandleManageRooms()
+    {
+        return new PageResult(new ManageRoomsPage());
+    }
 
     private async Task<RouteResult?> HandleDisplayRooms()
     {

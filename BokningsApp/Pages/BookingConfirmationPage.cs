@@ -14,7 +14,7 @@ internal class BookingConfirmationPage : Page
 
     public override void Draw()
     {
-        Console.WriteLine($"Tack för din bokning, {booking.Booker.Name}!");
+        Console.WriteLine($"Tack för din bokning, {booking.User.Name}!");
         Console.WriteLine($"Rum: {booking.Room.Name}");
         Console.WriteLine($"Datum: {booking.Date}");
         Console.WriteLine();

@@ -1,6 +1,7 @@
 ﻿using BokningsApp.Controllers;
 using BokningsApp.Pages;
 using BokningsApp.Requests;
+using BokningsApp.Requests.Admin;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace BokningsApp.Router;
@@ -22,6 +23,10 @@ internal class PageRouter
             {typeof(BookingFormRequest), typeof(BookingController)},
             {typeof(CreateBookingRequest), typeof(BookingController)},
             {typeof(TestPageRequest), typeof(TestController)},
+            {typeof(AdminMenuRequest), typeof(AdminController)},
+            {typeof(ManageRoomsRequest), typeof(RoomController)},
+            {typeof(CreateRoomFormRequest), typeof(RoomController)},
+            {typeof(CreateRoomRequest), typeof(RoomController)},
         };
     }
 

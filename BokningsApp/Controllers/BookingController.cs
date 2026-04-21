@@ -31,10 +31,10 @@ internal class BookingController : IPageController
     {
         int roomId = request.RoomId;
         DateOnly date = request.Date;
-        string bookerName = request.BookerName;
+        string userName = request.UserName;
         try
         {
-            Booking? booking = await _bookingService.CreateBookingAsync(roomId, date, bookerName);
+            Booking? booking = await _bookingService.CreateBookingAsync(roomId, date, userName);
             if (booking == null)
             {
                 return new PageResult(new ErrorPage(request));

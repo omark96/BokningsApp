@@ -1,4 +1,4 @@
-﻿namespace BokningsApp.Requests;
+﻿namespace BokningsApp.Requests.Admin;
 
 internal class DisplayRoomsRequest : PageRequest
 {
