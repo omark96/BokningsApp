@@ -1,9 +1,8 @@
 ﻿namespace Services.DTOs;
 
-
-public class RoomWeeklyRowDto
+public class WeeklyGridDto
 {
-    public int RoomId { get; set; }
-    public string RoomName { get; set; } = null!;
-    public List<BookingSlotDto> BookingSlots { get; set; } = [];
+    public int Year { get; set; }
+    public int Week { get; set; }
+    public List<RoomWeeklyRowDto> Rows { get; set; } = [];
 }

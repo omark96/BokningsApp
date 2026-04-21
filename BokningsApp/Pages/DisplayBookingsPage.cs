@@ -5,20 +5,20 @@ namespace BokningsApp.Pages;
 
 internal class DisplayBookingsPage : Page
 {
-    private readonly List<RoomWeeklyRowDto> _weeklyRows;
+    private readonly WeeklyGridDto _grid;
     private readonly int _year;
     private readonly int _week;
     private bool _weekSelected;
     private int _dayIndex;
     private int _roomIndex;
 
-    private BookingSlotDto SelectedSlot => _weeklyRows[_roomIndex].BookingSlots[_dayIndex];
+    private BookingSlotDto SelectedSlot => _grid.Rows[_roomIndex].BookingSlots[_dayIndex];
 
-    public DisplayBookingsPage(List<RoomWeeklyRowDto> weeklyRows, int year, int week)
+    public DisplayBookingsPage(WeeklyGridDto grid)
     {
-        _weeklyRows = weeklyRows;
-        _year = year;
-        _week = week;
+        _grid = grid;
+        _year = grid.Year;
+        _week = grid.Week;
     }
 
     public override void Draw()
@@ -29,7 +29,7 @@ internal class DisplayBookingsPage : Page
         Console.WriteLine($"│{title.PadLeft((innerWidth + title.Length) / 2).PadRight(innerWidth)}│");
         Console.WriteLine($"├{new string('─', innerWidth)}┤");
         Console.WriteLine($"│{"".PadRight(15)}{"Monday".PadRight(15)}{"Tuesday".PadRight(15)}{"Wednesday".PadRight(15)}{"Thursday".PadRight(15)}{"Friday".PadRight(15)}│");
-        foreach (var row in _weeklyRows)
+        foreach (var row in _grid.Rows)
         {
             Console.WriteLine($"├{new string('─', innerWidth)}┤");
             Console.Write($"│{row.RoomName.PadRight(15)}");
@@ -81,7 +81,7 @@ internal class DisplayBookingsPage : Page
             }
             else if (input == ConsoleKey.DownArrow)
             {
-                _roomIndex = int.Min(_roomIndex + 1, _weeklyRows.Count - 1);
+                _roomIndex = int.Min(_roomIndex + 1, _grid.Rows.Count - 1);
             }
         }
         else

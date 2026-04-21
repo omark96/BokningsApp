@@ -4,5 +4,5 @@ namespace Services.Interfaces;
 
 public interface IWeeklyGridService
 {
-    Task<List<RoomWeeklyRowDto>> GetGridAsync(int year, int week);
+    Task<WeeklyGridDto> GetGridAsync(int year, int week);
 }
