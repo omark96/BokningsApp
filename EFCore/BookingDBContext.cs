@@ -1,4 +1,5 @@
 ﻿using Entities;
+using Entities.Enums;
 using Microsoft.EntityFrameworkCore;
 
 namespace EFCore;
@@ -20,16 +21,16 @@ public class BookingDBContext : DbContext
         modelBuilder.UseCollation("Finnish_Swedish_CI_AS");
 
         modelBuilder.Entity<User>().HasData(
-            new User { Id = 1, Name = "Olle" },
-            new User { Id = 2, Name = "Anna" },
-            new User { Id = 3, Name = "Erik" },
-            new User { Id = 4, Name = "Maria" },
-            new User { Id = 5, Name = "Johan" },
-            new User { Id = 6, Name = "Eva" },
-            new User { Id = 7, Name = "Karl" },
-            new User { Id = 8, Name = "Karin" },
-            new User { Id = 9, Name = "Anders" },
-            new User { Id = 10, Name = "Lena" }
+            new User { Id = 1, Name = "Admin", Role = UserRole.Admin },
+            new User { Id = 2, Name = "Anna", Role = UserRole.User },
+            new User { Id = 3, Name = "Erik", Role = UserRole.User },
+            new User { Id = 4, Name = "Maria", Role = UserRole.User },
+            new User { Id = 5, Name = "Johan", Role = UserRole.User },
+            new User { Id = 6, Name = "Eva", Role = UserRole.User },
+            new User { Id = 7, Name = "Karl", Role = UserRole.User },
+            new User { Id = 8, Name = "Karin", Role = UserRole.User },
+            new User { Id = 9, Name = "Anders", Role = UserRole.User },
+            new User { Id = 10, Name = "Lena", Role = UserRole.User }
         );
 
         modelBuilder.Entity<Room>().HasData(

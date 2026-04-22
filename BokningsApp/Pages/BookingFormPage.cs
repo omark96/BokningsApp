@@ -17,8 +17,9 @@ internal class BookingFormPage : Page
     {
         _date = date;
         _room = room;
-        Form = new Form([
-            new TextInput("Name", _name, isRequired: true)
+        Form = new Form(
+            [
+                new TextInput("Name", _name, isRequired: true)
             ],
             [
                 new Button("Back", () => ShouldReturn = true),

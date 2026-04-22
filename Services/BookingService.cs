@@ -5,17 +5,13 @@ namespace Services;
 
 public class BookingService(IBookingRepository bookingRepository, IRoomRepository roomRepository) : IBookingService
 {
-    public async Task<Booking?> CreateBookingAsync(int roomId, DateOnly date, string userName)
+    public async Task<Booking?> CreateBookingAsync(int roomId, User user, DateOnly date)
     {
         Room? room = await roomRepository.GetRoomAsync(roomId);
         if (room == null)
         {
             return null;
         }
-        User user = new User
-        {
-            Name = userName
-        };
         Booking booking = new Booking
         {
             Date = date,
