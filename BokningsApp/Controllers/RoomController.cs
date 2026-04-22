@@ -29,8 +29,9 @@ internal class RoomController : IPageController
     private async Task<RouteResult?> HandleCreateRoom(CreateRoomRequest request)
     {
         string name = request.Name;
+        int seats = request.Seats;
         List<int> featureIds = request.FeatureIds;
-        await _roomService.AddRoomAsync(name, featureIds);
+        await _roomService.AddRoomAsync(name, seats, featureIds);
         return new RedirectResult(new ManageRoomsRequest());
     }
 

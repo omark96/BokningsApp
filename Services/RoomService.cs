@@ -5,12 +5,13 @@ namespace Services;
 
 public class RoomService(IRoomRepository roomRepository) : IRoomService
 {
-    public async Task<Room?> AddRoomAsync(string name, List<int> featureIds)
+    public async Task<Room?> AddRoomAsync(string name, int seats, List<int> featureIds)
     {
         List<Feature> features = await roomRepository.GetFeaturesByIdAsync(featureIds);
         Room room = new Room
         {
             Name = name,
+            Seats = seats,
             Features = features
         };
         await roomRepository.AddRoomAsync(room);

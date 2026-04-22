@@ -22,6 +22,7 @@ internal class BookingFormPage : Page
     {
         Console.WriteLine($"Room: {_room.Name}");
         Console.WriteLine($"Date: {_date.ToString()}");
+        Console.WriteLine($"Seats: {_room.Seats}");
         Console.WriteLine($"Features:");
         foreach (var feature in _room.Features)
         {

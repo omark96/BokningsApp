@@ -9,6 +9,7 @@ internal class CreateRoomPage : Page
 {
     private Form Form { get; set; } = null!;
     private string _name = string.Empty;
+    private int _seats;
     private bool ShouldReturn { get; set; }
     private bool ShouldSave { get; set; }
     public List<Feature> Features { get; }
@@ -28,6 +29,7 @@ internal class CreateRoomPage : Page
     {
         List<Input> inputs = new();
         inputs.Add(new TextInput("Name", _name, isRequired: true));
+        inputs.Add(new IntInput("Seats", _seats, isRequired: true));
         foreach (var feature in Features)
         {
             inputs.Add(new BoolInput(feature.Name, false));
@@ -51,18 +53,20 @@ internal class CreateRoomPage : Page
         }
         if (ShouldSave && Form.IsAllInputValid())
         {
-            List<int> featureIds = new();
             var nameInput = (TextInput)Form.Items[0];
             _name = nameInput.GetParsedValue() ?? "";
+            var seatsInput = (IntInput)Form.Items[1];
+            _seats = seatsInput.GetParsedValue() ?? 0;
+            List<int> featureIds = new();
             for (int i = 0; i < Features.Count; i++)
             {
-                var checkBox = (BoolInput)Form.Items[1 + i];
+                var checkBox = (BoolInput)Form.Items[2 + i];
                 if (checkBox.Value)
                 {
                     featureIds.Add(Features[i].Id);
                 }
             }
-            return new CreateRoomRequest(_name, featureIds);
+            return new CreateRoomRequest(_name, _seats, featureIds);
         }
         ShouldSave = false;
         return null;
