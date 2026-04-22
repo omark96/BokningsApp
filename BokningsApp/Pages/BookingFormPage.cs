@@ -22,6 +22,11 @@ internal class BookingFormPage : Page
     {
         Console.WriteLine($"Room: {_room.Name}");
         Console.WriteLine($"Date: {_date.ToString()}");
+        Console.WriteLine($"Features:");
+        foreach (var feature in _room.Features)
+        {
+            Console.WriteLine($"\t{feature.Name}");
+        }
         Form.Draw();
     }
 
@@ -49,7 +54,7 @@ internal class BookingFormPage : Page
             new Button("Back", () => ShouldReturn = true),
             new Button("Book room", () => ShouldSave = true)
         ],
-        y: 1
+        y: _room.Features.Count + 2
         );
     }
 }

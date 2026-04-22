@@ -12,10 +12,23 @@ public class RoomRepository(BookingDBContext context) : IRoomRepository
         await context.SaveChangesAsync();
     }
 
+    public async Task<List<Feature>> GetAllFeaturesAsync()
+    {
+        return await context.Features.ToListAsync();
+    }
+
     public async Task<List<Room>> GetAllRoomsAsync()
     {
         return await context.Rooms
             .Include(r => r.Bookings)
+            .Include(r => r.Features)
+            .ToListAsync();
+    }
+
+    public async Task<List<Feature>> GetFeaturesByIdAsync(List<int> featureIds)
+    {
+        return await context.Features
+            .Where(f => featureIds.Contains(f.Id))
             .ToListAsync();
     }
 
@@ -23,6 +36,7 @@ public class RoomRepository(BookingDBContext context) : IRoomRepository
     {
         return await context.Rooms
             .Include(r => r.Bookings)
+            .Include(r => r.Features)
             .FirstOrDefaultAsync(r => r.Id == id);
     }
 }

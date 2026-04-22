@@ -5,7 +5,7 @@ internal abstract class Input : IUIElement
     public bool IsSelected { get; set; }
     protected string Text { get; set; } = string.Empty;
     protected bool IsRequired { get; set; }
-    string FieldName { get; set; }
+    protected string FieldName { get; set; }
     public int X { get; set; }
     public int Y { get; set; }
     public int Width { get; set; }
@@ -77,7 +77,7 @@ internal abstract class Input : IUIElement
 
 internal abstract class Input<T> : Input
 {
-    public T Value { get; }
+    public T Value { get; set; }
     protected Input(string fieldName, T value, int x = 0, int y = 0, bool isRequired = false, string text = "", int width = 30)
         : base(fieldName, x, y, isRequired, text, width)
     {

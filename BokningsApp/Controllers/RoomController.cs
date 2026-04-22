@@ -29,13 +29,15 @@ internal class RoomController : IPageController
     private async Task<RouteResult?> HandleCreateRoom(CreateRoomRequest request)
     {
         string name = request.Name;
-        await _roomService.AddRoomAsync(name);
+        List<int> featureIds = request.FeatureIds;
+        await _roomService.AddRoomAsync(name, featureIds);
         return new RedirectResult(new ManageRoomsRequest());
     }
 
     private async Task<RouteResult?> HandleCreateRoomForm()
     {
-        return new PageResult(new CreateRoomPage());
+        List<Feature> features = await _roomService.GetAllFeaturesAsync();
+        return new PageResult(new CreateRoomPage(features));
     }
 
     private async Task<RouteResult?> HandleManageRooms()
