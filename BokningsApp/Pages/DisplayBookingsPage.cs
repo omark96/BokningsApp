@@ -24,7 +24,7 @@ internal class DisplayBookingsPage : Page
 
     public override void Draw()
     {
-        int innerWidth = 90;
+        int innerWidth = 95;
         Console.WriteLine($"┌{new string('─', innerWidth)}┐");
         Console.Write("│");
         if (!_weekSelected)
@@ -36,8 +36,8 @@ internal class DisplayBookingsPage : Page
         Console.ResetColor();
         Console.WriteLine("│");
         Console.WriteLine($"├{new string('─', innerWidth)}┤");
-        Console.WriteLine($"│{"".PadRight(15)}{"Monday".PadRight(15)}{"Tuesday".PadRight(15)}{"Wednesday".PadRight(15)}{"Thursday".PadRight(15)}{"Friday".PadRight(15)}│");
-        Console.Write($"│{"".PadRight(15)}");
+        Console.WriteLine($"│{"".PadRight(20)}{"Monday".PadRight(15)}{"Tuesday".PadRight(15)}{"Wednesday".PadRight(15)}{"Thursday".PadRight(15)}{"Friday".PadRight(15)}│");
+        Console.Write($"│{"".PadRight(20)}");
         foreach (var slot in _grid.Rows[0].BookingSlots)
         {
             Console.Write($"{slot.Date.ToString().PadRight(15)}");
@@ -46,7 +46,7 @@ internal class DisplayBookingsPage : Page
         foreach (var row in _grid.Rows)
         {
             Console.WriteLine($"├{new string('─', innerWidth)}┤");
-            Console.Write($"│{row.RoomName.PadRight(15)}");
+            Console.Write($"│{row.RoomName.PadRight(20)}");
             foreach (var slot in row.BookingSlots)
             {
                 if (slot == SelectedSlot && _weekSelected)

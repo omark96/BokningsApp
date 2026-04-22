@@ -10,6 +10,7 @@ public class BookingDBContext : DbContext
     public DbSet<UserProfile> UserProfiles { get; set; }
     public DbSet<Booking> Bookings { get; set; }
     public DbSet<Room> Rooms { get; set; }
+    public DbSet<Feature> Features { get; set; }
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         optionsBuilder.UseSqlServer("Server=(localdb)\\mssqllocaldb;Database=BookingDB;Trusted_Connection=True;MultipleActiveResultSets=true;");
@@ -47,18 +48,47 @@ public class BookingDBContext : DbContext
             new UserProfile { Id = 10, UserId = 10, Email = "lena@example.com", Name = "Lena", PhoneNumber = "0703389076" }
         );
 
-        modelBuilder.Entity<Room>().HasData(
-            new Room { Id = 1, Name = "Testrum" },
-            new Room { Id = 2, Name = "Mötesrum A" },
-            new Room { Id = 3, Name = "Mötesrum B" },
-            new Room { Id = 4, Name = "Konferensrummet" },
-            new Room { Id = 5, Name = "Grupprum 1" },
-            new Room { Id = 6, Name = "Grupprum 2" },
-            new Room { Id = 7, Name = "Fikarummet" },
-            new Room { Id = 8, Name = "Labbet" },
-            new Room { Id = 9, Name = "Styrelserummet" },
-            new Room { Id = 10, Name = "Aulan" }
+        modelBuilder.Entity<Feature>().HasData(
+            new Feature { Id = 1, Name = "Projector" },
+            new Feature { Id = 2, Name = "Whiteboard" },
+            new Feature { Id = 3, Name = "Conference Phone" }
         );
+
+        modelBuilder.Entity<Room>().HasData(
+            new Room { Id = 1, Name = "Test Room", Seats = 5 },
+            new Room { Id = 2, Name = "Meeting Room A", Seats = 10 },
+            new Room { Id = 3, Name = "Meeting Room B", Seats = 10 },
+            new Room { Id = 4, Name = "Conference Room", Seats = 15 },
+            new Room { Id = 5, Name = "Group Room 1", Seats = 4 },
+            new Room { Id = 6, Name = "Group Room 2", Seats = 4 },
+            new Room { Id = 7, Name = "Break Room", Seats = 20 },
+            new Room { Id = 8, Name = "Lab", Seats = 3 },
+            new Room { Id = 9, Name = "Boardroom", Seats = 12 },
+            new Room { Id = 10, Name = "Auditorium", Seats = 200 }
+        );
+
+        modelBuilder.Entity<Room>()
+            .HasMany(r => r.Features)
+            .WithMany(f => f.Rooms)
+            .UsingEntity(e => e.HasData(
+                new { RoomsId = 1, FeaturesId = 1 },
+                new { RoomsId = 1, FeaturesId = 2 },
+                new { RoomsId = 2, FeaturesId = 1 },
+                new { RoomsId = 2, FeaturesId = 2 },
+                new { RoomsId = 3, FeaturesId = 1 },
+                new { RoomsId = 3, FeaturesId = 2 },
+                new { RoomsId = 4, FeaturesId = 1 },
+                new { RoomsId = 4, FeaturesId = 2 },
+                new { RoomsId = 4, FeaturesId = 3 },
+                new { RoomsId = 5, FeaturesId = 1 },
+                new { RoomsId = 6, FeaturesId = 1 },
+                new { RoomsId = 8, FeaturesId = 1 },
+                new { RoomsId = 9, FeaturesId = 1 },
+                new { RoomsId = 9, FeaturesId = 2 },
+                new { RoomsId = 9, FeaturesId = 3 },
+                new { RoomsId = 10, FeaturesId = 1 }
+                ));
+
         modelBuilder.Entity<Booking>().HasData(
         new Booking { Id = 1, UserId = 1, RoomId = 1, Date = new DateOnly(2026, 4, 1) },
         new Booking { Id = 2, UserId = 2, RoomId = 2, Date = new DateOnly(2026, 4, 2) },

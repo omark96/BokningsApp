@@ -14,12 +14,26 @@ namespace EFCore.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
-                name: "Rooms",
+                name: "Features",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Name = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Features", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Rooms",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Seats = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -39,6 +53,30 @@ namespace EFCore.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Users", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "FeatureRoom",
+                columns: table => new
+                {
+                    FeaturesId = table.Column<int>(type: "int", nullable: false),
+                    RoomsId = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_FeatureRoom", x => new { x.FeaturesId, x.RoomsId });
+                    table.ForeignKey(
+                        name: "FK_FeatureRoom_Features_FeaturesId",
+                        column: x => x.FeaturesId,
+                        principalTable: "Features",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_FeatureRoom_Rooms_RoomsId",
+                        column: x => x.RoomsId,
+                        principalTable: "Rooms",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -91,20 +129,30 @@ namespace EFCore.Migrations
                 });
 
             migrationBuilder.InsertData(
-                table: "Rooms",
+                table: "Features",
                 columns: new[] { "Id", "Name" },
                 values: new object[,]
                 {
-                    { 1, "Testrum" },
-                    { 2, "Mötesrum A" },
-                    { 3, "Mötesrum B" },
-                    { 4, "Konferensrummet" },
-                    { 5, "Grupprum 1" },
-                    { 6, "Grupprum 2" },
-                    { 7, "Fikarummet" },
-                    { 8, "Labbet" },
-                    { 9, "Styrelserummet" },
-                    { 10, "Aulan" }
+                    { 1, "Projector" },
+                    { 2, "Whiteboard" },
+                    { 3, "Conference Phone" }
+                });
+
+            migrationBuilder.InsertData(
+                table: "Rooms",
+                columns: new[] { "Id", "Name", "Seats" },
+                values: new object[,]
+                {
+                    { 1, "Test Room", 5 },
+                    { 2, "Meeting Room A", 10 },
+                    { 3, "Meeting Room B", 10 },
+                    { 4, "Conference Room", 15 },
+                    { 5, "Group Room 1", 4 },
+                    { 6, "Group Room 2", 4 },
+                    { 7, "Break Room", 20 },
+                    { 8, "Lab", 3 },
+                    { 9, "Boardroom", 12 },
+                    { 10, "Auditorium", 200 }
                 });
 
             migrationBuilder.InsertData(
@@ -162,6 +210,29 @@ namespace EFCore.Migrations
                 });
 
             migrationBuilder.InsertData(
+                table: "FeatureRoom",
+                columns: new[] { "FeaturesId", "RoomsId" },
+                values: new object[,]
+                {
+                    { 1, 1 },
+                    { 1, 2 },
+                    { 1, 3 },
+                    { 1, 4 },
+                    { 1, 5 },
+                    { 1, 6 },
+                    { 1, 8 },
+                    { 1, 9 },
+                    { 1, 10 },
+                    { 2, 1 },
+                    { 2, 2 },
+                    { 2, 3 },
+                    { 2, 4 },
+                    { 2, 9 },
+                    { 3, 4 },
+                    { 3, 9 }
+                });
+
+            migrationBuilder.InsertData(
                 table: "UserProfiles",
                 columns: new[] { "Id", "Email", "Name", "PhoneNumber", "UserId" },
                 values: new object[,]
@@ -188,6 +259,11 @@ namespace EFCore.Migrations
                 name: "IX_Bookings_UserId",
                 table: "Bookings",
                 column: "UserId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_FeatureRoom_RoomsId",
+                table: "FeatureRoom",
+                column: "RoomsId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_UserProfiles_Email",
@@ -221,7 +297,13 @@ namespace EFCore.Migrations
                 name: "Bookings");
 
             migrationBuilder.DropTable(
+                name: "FeatureRoom");
+
+            migrationBuilder.DropTable(
                 name: "UserProfiles");
+
+            migrationBuilder.DropTable(
+                name: "Features");
 
             migrationBuilder.DropTable(
                 name: "Rooms");

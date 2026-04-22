@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace EFCore.Migrations
 {
     [DbContext(typeof(BookingDBContext))]
-    [Migration("20260422143915_Init")]
+    [Migration("20260422214428_Init")]
     partial class Init
     {
         /// <inheritdoc />
@@ -265,7 +265,7 @@ namespace EFCore.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Entities.Room", b =>
+            modelBuilder.Entity("Entities.Feature", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -279,58 +279,105 @@ namespace EFCore.Migrations
 
                     b.HasKey("Id");
 
+                    b.ToTable("Features");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Projector"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Whiteboard"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Conference Phone"
+                        });
+                });
+
+            modelBuilder.Entity("Entities.Room", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Seats")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
                     b.ToTable("Rooms");
 
                     b.HasData(
                         new
                         {
                             Id = 1,
-                            Name = "Testrum"
+                            Name = "Test Room",
+                            Seats = 5
                         },
                         new
                         {
                             Id = 2,
-                            Name = "Mötesrum A"
+                            Name = "Meeting Room A",
+                            Seats = 10
                         },
                         new
                         {
                             Id = 3,
-                            Name = "Mötesrum B"
+                            Name = "Meeting Room B",
+                            Seats = 10
                         },
                         new
                         {
                             Id = 4,
-                            Name = "Konferensrummet"
+                            Name = "Conference Room",
+                            Seats = 15
                         },
                         new
                         {
                             Id = 5,
-                            Name = "Grupprum 1"
+                            Name = "Group Room 1",
+                            Seats = 4
                         },
                         new
                         {
                             Id = 6,
-                            Name = "Grupprum 2"
+                            Name = "Group Room 2",
+                            Seats = 4
                         },
                         new
                         {
                             Id = 7,
-                            Name = "Fikarummet"
+                            Name = "Break Room",
+                            Seats = 20
                         },
                         new
                         {
                             Id = 8,
-                            Name = "Labbet"
+                            Name = "Lab",
+                            Seats = 3
                         },
                         new
                         {
                             Id = 9,
-                            Name = "Styrelserummet"
+                            Name = "Boardroom",
+                            Seats = 12
                         },
                         new
                         {
                             Id = 10,
-                            Name = "Aulan"
+                            Name = "Auditorium",
+                            Seats = 200
                         });
                 });
 
@@ -552,6 +599,103 @@ namespace EFCore.Migrations
                         });
                 });
 
+            modelBuilder.Entity("FeatureRoom", b =>
+                {
+                    b.Property<int>("FeaturesId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("RoomsId")
+                        .HasColumnType("int");
+
+                    b.HasKey("FeaturesId", "RoomsId");
+
+                    b.HasIndex("RoomsId");
+
+                    b.ToTable("FeatureRoom");
+
+                    b.HasData(
+                        new
+                        {
+                            FeaturesId = 1,
+                            RoomsId = 1
+                        },
+                        new
+                        {
+                            FeaturesId = 2,
+                            RoomsId = 1
+                        },
+                        new
+                        {
+                            FeaturesId = 1,
+                            RoomsId = 2
+                        },
+                        new
+                        {
+                            FeaturesId = 2,
+                            RoomsId = 2
+                        },
+                        new
+                        {
+                            FeaturesId = 1,
+                            RoomsId = 3
+                        },
+                        new
+                        {
+                            FeaturesId = 2,
+                            RoomsId = 3
+                        },
+                        new
+                        {
+                            FeaturesId = 1,
+                            RoomsId = 4
+                        },
+                        new
+                        {
+                            FeaturesId = 2,
+                            RoomsId = 4
+                        },
+                        new
+                        {
+                            FeaturesId = 3,
+                            RoomsId = 4
+                        },
+                        new
+                        {
+                            FeaturesId = 1,
+                            RoomsId = 5
+                        },
+                        new
+                        {
+                            FeaturesId = 1,
+                            RoomsId = 6
+                        },
+                        new
+                        {
+                            FeaturesId = 1,
+                            RoomsId = 8
+                        },
+                        new
+                        {
+                            FeaturesId = 1,
+                            RoomsId = 9
+                        },
+                        new
+                        {
+                            FeaturesId = 2,
+                            RoomsId = 9
+                        },
+                        new
+                        {
+                            FeaturesId = 3,
+                            RoomsId = 9
+                        },
+                        new
+                        {
+                            FeaturesId = 1,
+                            RoomsId = 10
+                        });
+                });
+
             modelBuilder.Entity("Entities.Booking", b =>
                 {
                     b.HasOne("Entities.Room", "Room")
@@ -580,6 +724,21 @@ namespace EFCore.Migrations
                         .IsRequired();
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("FeatureRoom", b =>
+                {
+                    b.HasOne("Entities.Feature", null)
+                        .WithMany()
+                        .HasForeignKey("FeaturesId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Entities.Room", null)
+                        .WithMany()
+                        .HasForeignKey("RoomsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Entities.Room", b =>
