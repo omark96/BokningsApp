@@ -7,6 +7,7 @@ namespace EFCore;
 public class BookingDBContext : DbContext
 {
     public DbSet<User> Users { get; set; }
+    public DbSet<UserProfile> UserProfiles { get; set; }
     public DbSet<Booking> Bookings { get; set; }
     public DbSet<Room> Rooms { get; set; }
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
@@ -21,16 +22,29 @@ public class BookingDBContext : DbContext
         modelBuilder.UseCollation("Finnish_Swedish_CI_AS");
 
         modelBuilder.Entity<User>().HasData(
-            new User { Id = 1, Name = "Admin", Role = UserRole.Admin },
-            new User { Id = 2, Name = "Anna", Role = UserRole.User },
-            new User { Id = 3, Name = "Erik", Role = UserRole.User },
-            new User { Id = 4, Name = "Maria", Role = UserRole.User },
-            new User { Id = 5, Name = "Johan", Role = UserRole.User },
-            new User { Id = 6, Name = "Eva", Role = UserRole.User },
-            new User { Id = 7, Name = "Karl", Role = UserRole.User },
-            new User { Id = 8, Name = "Karin", Role = UserRole.User },
-            new User { Id = 9, Name = "Anders", Role = UserRole.User },
-            new User { Id = 10, Name = "Lena", Role = UserRole.User }
+            new User { Id = 1, UserName = "admin", Role = UserRole.Admin, Password = "123" },
+            new User { Id = 2, UserName = "anna", Role = UserRole.User, Password = "123" },
+            new User { Id = 3, UserName = "erik", Role = UserRole.User, Password = "123" },
+            new User { Id = 4, UserName = "maria", Role = UserRole.User, Password = "123" },
+            new User { Id = 5, UserName = "johan", Role = UserRole.User, Password = "123" },
+            new User { Id = 6, UserName = "eva", Role = UserRole.User, Password = "123" },
+            new User { Id = 7, UserName = "karl", Role = UserRole.User, Password = "123" },
+            new User { Id = 8, UserName = "karin", Role = UserRole.User, Password = "123" },
+            new User { Id = 9, UserName = "anders", Role = UserRole.User, Password = "123" },
+            new User { Id = 10, UserName = "lena", Role = UserRole.User, Password = "123" }
+        );
+
+        modelBuilder.Entity<UserProfile>().HasData(
+            new UserProfile { Id = 1, UserId = 1, Email = "admin@example.com", Name = "Admin", PhoneNumber = "0701928374" },
+            new UserProfile { Id = 2, UserId = 2, Email = "anna@example.com", Name = "Anna", PhoneNumber = "0708273645" },
+            new UserProfile { Id = 3, UserId = 3, Email = "erik@example.com", Name = "Erik", PhoneNumber = "0705512349" },
+            new UserProfile { Id = 4, UserId = 4, Email = "maria@example.com", Name = "Maria", PhoneNumber = "0706623410" },
+            new UserProfile { Id = 5, UserId = 5, Email = "johan@example.com", Name = "Johan", PhoneNumber = "0707734521" },
+            new UserProfile { Id = 6, UserId = 6, Email = "eva@example.com", Name = "Eva", PhoneNumber = "0708845632" },
+            new UserProfile { Id = 7, UserId = 7, Email = "karl@example.com", Name = "Karl", PhoneNumber = "0709956743" },
+            new UserProfile { Id = 8, UserId = 8, Email = "karin@example.com", Name = "Karin", PhoneNumber = "0701167854" },
+            new UserProfile { Id = 9, UserId = 9, Email = "anders@example.com", Name = "Anders", PhoneNumber = "0702278965" },
+            new UserProfile { Id = 10, UserId = 10, Email = "lena@example.com", Name = "Lena", PhoneNumber = "0703389076" }
         );
 
         modelBuilder.Entity<Room>().HasData(

@@ -1,22 +1,22 @@
 ﻿using BokningsApp.Requests;
-using Entities;
+using Services.DTOs;
 
 namespace BokningsApp.Pages;
 
 internal class BookingConfirmationPage : Page
 {
-    private Booking booking;
+    private BookingDto _booking;
 
-    public BookingConfirmationPage(Booking booking)
+    public BookingConfirmationPage(BookingDto booking)
     {
-        this.booking = booking;
+        _booking = booking;
     }
 
     public override void Draw()
     {
-        Console.WriteLine($"Tack för din bokning, {booking.User.Name}!");
-        Console.WriteLine($"Rum: {booking.Room.Name}");
-        Console.WriteLine($"Datum: {booking.Date}");
+        Console.WriteLine($"Tack för din bokning, {_booking.BookerName}!");
+        Console.WriteLine($"Rum: {_booking.RoomName}");
+        Console.WriteLine($"Datum: {_booking.Date}");
         Console.WriteLine();
         Console.WriteLine($"Tryck ENTER för att gå tillbaks till menyn");
     }

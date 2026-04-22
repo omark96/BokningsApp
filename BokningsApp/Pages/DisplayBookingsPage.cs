@@ -12,6 +12,7 @@ internal class DisplayBookingsPage : Page
     private int _dayIndex;
     private int _roomIndex;
 
+    private bool CanEditRoom => SelectedSlot.UserId == User!.UserId || User.Role == Entities.Enums.UserRole.Admin;
     private BookingSlotDto SelectedSlot => _grid.Rows[_roomIndex].BookingSlots[_dayIndex];
 
     public DisplayBookingsPage(WeeklyGridDto grid)
@@ -25,10 +26,23 @@ internal class DisplayBookingsPage : Page
     {
         int innerWidth = 90;
         Console.WriteLine($"┌{new string('─', innerWidth)}┐");
+        Console.Write("│");
+        if (!_weekSelected)
+        {
+            Console.ForegroundColor = ConsoleColor.DarkCyan;
+        }
         string title = $"<- {_year} - v.{_week} ->";
-        Console.WriteLine($"│{title.PadLeft((innerWidth + title.Length) / 2).PadRight(innerWidth)}│");
+        Console.Write($"{title.PadLeft((innerWidth + title.Length) / 2).PadRight(innerWidth)}");
+        Console.ResetColor();
+        Console.WriteLine("│");
         Console.WriteLine($"├{new string('─', innerWidth)}┤");
         Console.WriteLine($"│{"".PadRight(15)}{"Monday".PadRight(15)}{"Tuesday".PadRight(15)}{"Wednesday".PadRight(15)}{"Thursday".PadRight(15)}{"Friday".PadRight(15)}│");
+        Console.Write($"│{"".PadRight(15)}");
+        foreach (var slot in _grid.Rows[0].BookingSlots)
+        {
+            Console.Write($"{slot.Date.ToString().PadRight(15)}");
+        }
+        Console.WriteLine("│");
         foreach (var row in _grid.Rows)
         {
             Console.WriteLine($"├{new string('─', innerWidth)}┤");
@@ -37,7 +51,7 @@ internal class DisplayBookingsPage : Page
             {
                 if (slot == SelectedSlot && _weekSelected)
                 {
-                    if (slot.IsBooked)
+                    if (slot.IsBooked && !CanEditRoom)
                     {
                         Console.BackgroundColor = ConsoleColor.DarkRed;
                     }
@@ -85,6 +99,10 @@ internal class DisplayBookingsPage : Page
                     if (!SelectedSlot.IsBooked)
                     {
                         return new BookingFormRequest(_grid.Rows[_roomIndex].RoomId, SelectedSlot.Date);
+                    }
+                    else if (CanEditRoom)
+                    {
+                        return new EditBookingFormRequest(_grid.Rows[_roomIndex].RoomId, SelectedSlot.Date);
                     }
                     break;
                 case ConsoleKey.C:

@@ -32,7 +32,8 @@ namespace EFCore.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    UserName = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    Password = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Role = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
@@ -67,6 +68,28 @@ namespace EFCore.Migrations
                         onDelete: ReferentialAction.Cascade);
                 });
 
+            migrationBuilder.CreateTable(
+                name: "UserProfiles",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    PhoneNumber = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    Email = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    UserId = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_UserProfiles", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_UserProfiles_Users_UserId",
+                        column: x => x.UserId,
+                        principalTable: "Users",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
             migrationBuilder.InsertData(
                 table: "Rooms",
                 columns: new[] { "Id", "Name" },
@@ -86,19 +109,19 @@ namespace EFCore.Migrations
 
             migrationBuilder.InsertData(
                 table: "Users",
-                columns: new[] { "Id", "Name", "Role" },
+                columns: new[] { "Id", "Password", "Role", "UserName" },
                 values: new object[,]
                 {
-                    { 1, "Admin", 1 },
-                    { 2, "Anna", 2 },
-                    { 3, "Erik", 2 },
-                    { 4, "Maria", 2 },
-                    { 5, "Johan", 2 },
-                    { 6, "Eva", 2 },
-                    { 7, "Karl", 2 },
-                    { 8, "Karin", 2 },
-                    { 9, "Anders", 2 },
-                    { 10, "Lena", 2 }
+                    { 1, "123", 1, "admin" },
+                    { 2, "123", 2, "anna" },
+                    { 3, "123", 2, "erik" },
+                    { 4, "123", 2, "maria" },
+                    { 5, "123", 2, "johan" },
+                    { 6, "123", 2, "eva" },
+                    { 7, "123", 2, "karl" },
+                    { 8, "123", 2, "karin" },
+                    { 9, "123", 2, "anders" },
+                    { 10, "123", 2, "lena" }
                 });
 
             migrationBuilder.InsertData(
@@ -138,6 +161,23 @@ namespace EFCore.Migrations
                     { 30, new DateOnly(2026, 4, 30), 2, 10 }
                 });
 
+            migrationBuilder.InsertData(
+                table: "UserProfiles",
+                columns: new[] { "Id", "Email", "Name", "PhoneNumber", "UserId" },
+                values: new object[,]
+                {
+                    { 1, "admin@example.com", "Admin", "0701928374", 1 },
+                    { 2, "anna@example.com", "Anna", "0708273645", 2 },
+                    { 3, "erik@example.com", "Erik", "0705512349", 3 },
+                    { 4, "maria@example.com", "Maria", "0706623410", 4 },
+                    { 5, "johan@example.com", "Johan", "0707734521", 5 },
+                    { 6, "eva@example.com", "Eva", "0708845632", 6 },
+                    { 7, "karl@example.com", "Karl", "0709956743", 7 },
+                    { 8, "karin@example.com", "Karin", "0701167854", 8 },
+                    { 9, "anders@example.com", "Anders", "0702278965", 9 },
+                    { 10, "lena@example.com", "Lena", "0703389076", 10 }
+                });
+
             migrationBuilder.CreateIndex(
                 name: "IX_Bookings_RoomId_Date",
                 table: "Bookings",
@@ -148,6 +188,30 @@ namespace EFCore.Migrations
                 name: "IX_Bookings_UserId",
                 table: "Bookings",
                 column: "UserId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_UserProfiles_Email",
+                table: "UserProfiles",
+                column: "Email",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_UserProfiles_PhoneNumber",
+                table: "UserProfiles",
+                column: "PhoneNumber",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_UserProfiles_UserId",
+                table: "UserProfiles",
+                column: "UserId",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Users_UserName",
+                table: "Users",
+                column: "UserName",
+                unique: true);
         }
 
         /// <inheritdoc />
@@ -155,6 +219,9 @@ namespace EFCore.Migrations
         {
             migrationBuilder.DropTable(
                 name: "Bookings");
+
+            migrationBuilder.DropTable(
+                name: "UserProfiles");
 
             migrationBuilder.DropTable(
                 name: "Rooms");

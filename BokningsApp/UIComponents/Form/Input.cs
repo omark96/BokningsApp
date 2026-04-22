@@ -61,7 +61,7 @@ internal abstract class Input : IUIElement
     public virtual void HandleInput(ConsoleKeyInfo keyInfo)
     {
         char inputChar = keyInfo.KeyChar;
-        if (char.IsAsciiLetterOrDigit(inputChar) || char.IsSymbol(inputChar) || char.IsPunctuation(inputChar))
+        if (char.IsAsciiLetterOrDigit(inputChar) || char.IsSymbol(inputChar) || char.IsPunctuation(inputChar) || inputChar == ' ')
         {
             Text += inputChar;
         }

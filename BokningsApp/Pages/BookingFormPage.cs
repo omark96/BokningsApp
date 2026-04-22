@@ -8,8 +8,7 @@ internal class BookingFormPage : Page
 {
     private readonly DateOnly _date;
     private readonly Room _room;
-    private Form Form { get; set; }
-    private string _name = string.Empty;
+    private Form Form { get; set; } = null!;
     private bool ShouldReturn { get; set; }
     private bool ShouldSave { get; set; }
 
@@ -17,16 +16,6 @@ internal class BookingFormPage : Page
     {
         _date = date;
         _room = room;
-        Form = new Form(
-            [
-                new TextInput("Name", _name, isRequired: true)
-            ],
-            [
-                new Button("Back", () => ShouldReturn = true),
-                new Button("Save", () => ShouldSave = true)
-            ],
-            y: 1
-            );
     }
 
     public override void Draw()
@@ -44,13 +33,23 @@ internal class BookingFormPage : Page
         {
             return new DisplayBookingsRequest();
         }
-        if (ShouldSave && Form.IsAllInputValid())
+        if (ShouldSave)
         {
-            var nameInput = (TextInput)Form.Items[0];
-            _name = nameInput.GetParsedValue() ?? "";
-            return new CreateBookingRequest(_room.Id, _date, _name);
+            return new CreateBookingRequest(_room.Id, _date);
         }
         ShouldSave = false;
         return null;
+    }
+
+    public override void Init()
+    {
+        Form = new Form(
+        [],
+        [
+            new Button("Back", () => ShouldReturn = true),
+            new Button("Book room", () => ShouldSave = true)
+        ],
+        y: 1
+        );
     }
 }

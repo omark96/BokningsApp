@@ -31,11 +31,16 @@ internal class Program
 
         services.AddScoped<IWeeklyGridService, WeeklyGridService>();
 
+        services.AddScoped<IUserRepository, UserRepository>();
+
+        services.AddScoped<IAuthService, AuthService>();
+
         services.AddTransient<MenuController>();
-        services.AddTransient<ErrorController>();
+        services.AddTransient<SystemController>();
         services.AddTransient<RoomController>();
         services.AddTransient<BookingController>();
         services.AddTransient<AdminController>();
+        services.AddTransient<AuthController>();
         services.AddTransient<TestController>();
 
         using var serviceProvider = services.BuildServiceProvider();

@@ -5,7 +5,7 @@ namespace BokningsApp.Pages;
 
 internal class TestPage : Page
 {
-    public Form Form { get; set; }
+    public Form Form { get; set; } = null!;
     public bool ShouldReturn { get; set; }
     public bool ShouldSave { get; set; }
     public string? Name { get; set; }
@@ -14,16 +14,7 @@ internal class TestPage : Page
 
     public TestPage()
     {
-        Form = new([
-            new TextInput("Text input", Name),
-            new IntInput("Int input", IntValue, isRequired: true),
-            new IntInput("Int input 2", IntValue2),
-            ],
-            [
-                new Button("Back", () => ShouldReturn = true),
-                new Button("Save", () => ShouldSave = true)
-            ]
-            );
+
     }
 
     public override void Draw()
@@ -52,5 +43,19 @@ internal class TestPage : Page
             ShouldSave = false;
         }
         return null;
+    }
+
+    public override void Init()
+    {
+        Form = new([
+            new TextInput("Text input", Name),
+            new IntInput("Int input", IntValue, isRequired: true),
+            new IntInput("Int input 2", IntValue2),
+        ],
+        [
+            new Button("Back", () => ShouldReturn = true),
+            new Button("Save", () => ShouldSave = true)
+        ]
+        );
     }
 }

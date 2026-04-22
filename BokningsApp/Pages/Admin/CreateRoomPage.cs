@@ -6,27 +6,29 @@ namespace BokningsApp.Pages.Admin;
 
 internal class CreateRoomPage : Page
 {
-    private Form Form { get; set; }
+    private Form Form { get; set; } = null!;
     private string _name = string.Empty;
     private bool ShouldReturn { get; set; }
     private bool ShouldSave { get; set; }
-    public CreateRoomPage()
-    {
-        Form = new Form([
-            new TextInput("Name", _name, isRequired: true)
-            ],
-            [
-                new Button("Back", () => ShouldReturn = true),
-                new Button("Save", () => ShouldSave =   true)
-            ],
-            y: 1
-            );
-    }
+    public CreateRoomPage() { }
+
 
     public override void Draw()
     {
         Console.WriteLine("Enter the info for the new room");
         Form.Draw();
+    }
+    public override void Init()
+    {
+        Form = new Form([
+        new TextInput("Name", _name, isRequired: true)
+        ],
+        [
+            new Button("Back", () => ShouldReturn = true),
+                new Button("Save", () => ShouldSave =   true)
+        ],
+        y: 1
+        );
     }
 
     public override PageRequest? Update()

@@ -6,18 +6,20 @@ namespace BokningsApp.Pages.Admin;
 
 internal class ManageRoomsPage : Page
 {
-    NavMenu Menu { get; set; }
-    public ManageRoomsPage()
-    {
-        Menu = new NavMenu([
-            new NavOption("New room", new CreateRoomFormRequest()),
-            new NavOption("Back", new AdminMenuRequest()),
-            ]);
-    }
+    NavMenu Menu { get; set; } = null!;
+    public ManageRoomsPage() { }
+
 
     public override void Draw()
     {
         Menu.Draw();
+    }
+    public override void Init()
+    {
+        Menu = new NavMenu([
+            new NavOption("New room", new CreateRoomFormRequest()),
+            new NavOption("Back", new AdminMenuRequest()),
+        ]);
     }
 
     public override PageRequest? Update()

@@ -1,6 +1,6 @@
 ﻿using BokningsApp.Requests;
 
-namespace BokningsApp.Pages;
+namespace BokningsApp.Pages.System;
 
 internal class ErrorPage : Page
 {

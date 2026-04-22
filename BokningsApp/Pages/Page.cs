@@ -1,11 +1,12 @@
 ﻿using BokningsApp.Requests;
-using Entities;
+using Services.DTOs;
 
 namespace BokningsApp.Pages;
 
 internal abstract class Page
 {
-    public User? User { get; set; }
+    public UserDto? User { get; set; }
     public abstract void Draw();
     public abstract PageRequest? Update();
+    public virtual void Init() { }
 }

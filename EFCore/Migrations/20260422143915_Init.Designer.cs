@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace EFCore.Migrations
 {
     [DbContext(typeof(BookingDBContext))]
-    [Migration("20260422071042_Init")]
+    [Migration("20260422143915_Init")]
     partial class Init
     {
         /// <inheritdoc />
@@ -342,14 +342,21 @@ namespace EFCore.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Name")
+                    b.Property<string>("Password")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("Role")
                         .HasColumnType("int");
 
+                    b.Property<string>("UserName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("UserName")
+                        .IsUnique();
 
                     b.ToTable("Users");
 
@@ -357,62 +364,191 @@ namespace EFCore.Migrations
                         new
                         {
                             Id = 1,
-                            Name = "Admin",
-                            Role = 1
+                            Password = "123",
+                            Role = 1,
+                            UserName = "admin"
                         },
                         new
                         {
                             Id = 2,
-                            Name = "Anna",
-                            Role = 2
+                            Password = "123",
+                            Role = 2,
+                            UserName = "anna"
                         },
                         new
                         {
                             Id = 3,
-                            Name = "Erik",
-                            Role = 2
+                            Password = "123",
+                            Role = 2,
+                            UserName = "erik"
                         },
                         new
                         {
                             Id = 4,
-                            Name = "Maria",
-                            Role = 2
+                            Password = "123",
+                            Role = 2,
+                            UserName = "maria"
                         },
                         new
                         {
                             Id = 5,
-                            Name = "Johan",
-                            Role = 2
+                            Password = "123",
+                            Role = 2,
+                            UserName = "johan"
                         },
                         new
                         {
                             Id = 6,
-                            Name = "Eva",
-                            Role = 2
+                            Password = "123",
+                            Role = 2,
+                            UserName = "eva"
                         },
                         new
                         {
                             Id = 7,
-                            Name = "Karl",
-                            Role = 2
+                            Password = "123",
+                            Role = 2,
+                            UserName = "karl"
                         },
                         new
                         {
                             Id = 8,
-                            Name = "Karin",
-                            Role = 2
+                            Password = "123",
+                            Role = 2,
+                            UserName = "karin"
                         },
                         new
                         {
                             Id = 9,
-                            Name = "Anders",
-                            Role = 2
+                            Password = "123",
+                            Role = 2,
+                            UserName = "anders"
                         },
                         new
                         {
                             Id = 10,
+                            Password = "123",
+                            Role = 2,
+                            UserName = "lena"
+                        });
+                });
+
+            modelBuilder.Entity("Entities.UserProfile", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PhoneNumber")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Email")
+                        .IsUnique();
+
+                    b.HasIndex("PhoneNumber")
+                        .IsUnique();
+
+                    b.HasIndex("UserId")
+                        .IsUnique();
+
+                    b.ToTable("UserProfiles");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Email = "admin@example.com",
+                            Name = "Admin",
+                            PhoneNumber = "0701928374",
+                            UserId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Email = "anna@example.com",
+                            Name = "Anna",
+                            PhoneNumber = "0708273645",
+                            UserId = 2
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Email = "erik@example.com",
+                            Name = "Erik",
+                            PhoneNumber = "0705512349",
+                            UserId = 3
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Email = "maria@example.com",
+                            Name = "Maria",
+                            PhoneNumber = "0706623410",
+                            UserId = 4
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Email = "johan@example.com",
+                            Name = "Johan",
+                            PhoneNumber = "0707734521",
+                            UserId = 5
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Email = "eva@example.com",
+                            Name = "Eva",
+                            PhoneNumber = "0708845632",
+                            UserId = 6
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Email = "karl@example.com",
+                            Name = "Karl",
+                            PhoneNumber = "0709956743",
+                            UserId = 7
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Email = "karin@example.com",
+                            Name = "Karin",
+                            PhoneNumber = "0701167854",
+                            UserId = 8
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Email = "anders@example.com",
+                            Name = "Anders",
+                            PhoneNumber = "0702278965",
+                            UserId = 9
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Email = "lena@example.com",
                             Name = "Lena",
-                            Role = 2
+                            PhoneNumber = "0703389076",
+                            UserId = 10
                         });
                 });
 
@@ -435,6 +571,17 @@ namespace EFCore.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("Entities.UserProfile", b =>
+                {
+                    b.HasOne("Entities.User", "User")
+                        .WithOne("UserProfile")
+                        .HasForeignKey("Entities.UserProfile", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Entities.Room", b =>
                 {
                     b.Navigation("Bookings");
@@ -443,6 +590,9 @@ namespace EFCore.Migrations
             modelBuilder.Entity("Entities.User", b =>
                 {
                     b.Navigation("Bookings");
+
+                    b.Navigation("UserProfile")
+                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }

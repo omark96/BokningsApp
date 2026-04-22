@@ -15,7 +15,9 @@ internal class App
 
     public async Task Run()
     {
+        Console.CursorVisible = false;
         Page = new MainMenuPage();
+        Page.Init();
         while (true)
         {
             Console.Clear();
