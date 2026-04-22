@@ -39,7 +39,7 @@ internal class LoginPage : Page
         Form.HandleInput(input);
         if (ShouldReturn)
         {
-            return new DisplayBookingsRequest();
+            return new MainMenuPageRequest();
         }
         if (ShouldSave && Form.IsAllInputValid())
         {
