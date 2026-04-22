@@ -17,6 +17,9 @@ internal class AdminMenuPage : Page
     {
         Menu = new NavMenu([
             new NavOption("Manage rooms", new ManageRoomsRequest()),
+            new NavOption("Most booked rooms", new MostBookedRoomRequest()),
+            new NavOption("Weekly room fillrate", new RoomFillrateRequest()),
+            new NavOption("Most valuable bookers", new MostValuableBookerRequest()),
             new NavOption("Main menu", new MainMenuPageRequest())
             ]);
     }

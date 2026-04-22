@@ -12,6 +12,11 @@ public class UserRepository(BookingDBContext context) : IUserRepository
         await context.SaveChangesAsync();
     }
 
+    public Task<List<User>> GetAllUsersAsync()
+    {
+        throw new NotImplementedException();
+    }
+
     public async Task<User?> GetByUniqueFieldsAsync(string userName, string phoneNumber, string email)
     {
         return await context.Users

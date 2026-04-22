@@ -1,9 +1,12 @@
-﻿namespace BokningsApp.UIComponents.Form;
+﻿using Microsoft.IdentityModel.Tokens;
+
+namespace BokningsApp.UIComponents.Form;
 
 internal class Table<T>
 {
     public string Title { get; set; } = string.Empty;
     public string Header { get; set; } = string.Empty;
+    public string Bottom { get; set; } = string.Empty;
     public List<T> Items { get; set; } = [];
     public List<string> Rows { get; set; } = [];
     public Func<T, int, string> RowFormatter { get; set; }
@@ -30,12 +33,16 @@ internal class Table<T>
 
     public void Draw()
     {
-        Console.WriteLine($"┌{new string('─', InnerWidth)}┐");
+        Console.WriteLine($"┌{Title}{new string('─', InnerWidth - Title.Length)}┐");
         Console.WriteLine($"│{Header}│");
         Console.WriteLine($"├{new string('─', InnerWidth)}┤");
         foreach (string row in Rows)
         {
             Console.WriteLine($"│{row}│");
+        }
+        if (!Bottom.IsNullOrEmpty())
+        {
+            Console.WriteLine($"│{Bottom}│");
         }
         Console.WriteLine($"└{new string('─', InnerWidth)}┘");
     }

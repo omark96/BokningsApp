@@ -1,5 +1,6 @@
 ﻿using Entities;
 using Microsoft.EntityFrameworkCore;
+using Services.DTOs;
 using Services.Interfaces;
 
 namespace EFCore.Repositories;
@@ -47,6 +48,36 @@ public class BookingRepository(BookingDBContext context) : IBookingRepository
             .ThenInclude(b => b.UserProfile)
             .Include(b => b.Room)
             .Where(b => b.UserId == userId)
+            .ToListAsync();
+    }
+
+    public async Task<List<MostBookedRoomRowDto>> GetMostBookedRoomsInDateRangeAsync(DateOnly startOfWeek, DateOnly endOfWeek)
+    {
+        return await context.Bookings
+            .Include(b => b.Room)
+            .Where(b => b.Date >= startOfWeek && b.Date <= endOfWeek)
+            .GroupBy(b => b.Room.Name)
+            .Select(g => new MostBookedRoomRowDto
+            {
+                RoomName = g.Key,
+                Count = g.Count()
+            })
+            .OrderByDescending(dto => dto.Count)
+            .ToListAsync();
+    }
+
+    public async Task<List<MostValuableBookerDto>> GetMostValuableBookersAsync()
+    {
+        return await context.Bookings
+            .Include(b => b.User)
+            .ThenInclude(u => u.UserProfile)
+            .GroupBy(b => b.User.UserProfile.Name)
+            .Select(g => new MostValuableBookerDto
+            {
+                Name = g.Key,
+                Count = g.Count()
+            })
+            .OrderByDescending(mvb => mvb.Count)
             .ToListAsync();
     }
 

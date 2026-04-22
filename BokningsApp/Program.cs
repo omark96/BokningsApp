@@ -35,6 +35,8 @@ internal class Program
 
         services.AddScoped<IAuthService, AuthService>();
 
+        services.AddScoped<IQueryService, QueryService>();
+
         services.AddTransient<MenuController>();
         services.AddTransient<SystemController>();
         services.AddTransient<RoomController>();
