@@ -24,7 +24,7 @@ internal class LoginPage : Page
         Form = new Form(
             [
                 new TextInput("Username", _userName, isRequired: true),
-                new TextInput("Password", _password, isRequired: true)
+                new TextInput("Password", _password, isRequired: true, isSecret: true)
             ],
             [
                 new Button("Back", () => ShouldReturn = true),

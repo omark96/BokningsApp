@@ -48,7 +48,7 @@ internal class RegistrationPage : Page
         Form = new Form(
         [
             new TextInput("Username", _userName, isRequired: true),
-            new TextInput("Password", _password, isRequired: true),
+            new TextInput("Password", _password, isRequired: true, isSecret: true),
             new TextInput("Name", _name, isRequired: true),
             new TextInput("Phone number", _phoneNumber, isRequired: true),
             new TextInput("Email", _email, isRequired: true),

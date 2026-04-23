@@ -34,7 +34,7 @@ internal class MainMenuPage : Page
         }
         else
         {
-            navOptions.Add(new NavOption("Display bookings", new DisplayBookingsRequest()));
+            navOptions.Add(new NavOption("Go to bookings", new DisplayBookingsRequest()));
             navOptions.Add(new NavOption("Display your bookings", new DisplayUserBookingsRequest()));
             if (User.Role == UserRole.Admin)
             {
