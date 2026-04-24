@@ -7,6 +7,8 @@ Först så är överblicken för hur appen fungerar:
 
 <img width="2337" height="1259" alt="image" src="https://github.com/user-attachments/assets/600e9caf-6ca0-4e7a-b3ea-cef77e602863" />
 
+## Routing
+
 App.Run() är själva kärnan och tanken med det här är att i många tidigare projekt så har jag valt att den snabba och enkla vägen med en metod som kallar en annan metod.
 Till slut sitter man 10 metoder ner och har väldigt sällan kolla på vilken kod som anropar vilken kod. Tanken var att försöka hålla själva applikationskoden så "platt"
 som möjligt.
@@ -99,4 +101,78 @@ internal class PageRouter
     private Page HandleAuth(PageRequest request)
     {}
 ```
-Jag är inte helt nöjd med hur HandleAuth är en del av router, men jag hade inte tid över till att fundera ut ett sätt att kunna registrera middlewares. Hade jag haft lite mer tid hade jag brutit ut routeregistreringen  till en egen metod, som hade gått relativt snabbt att göra, bara att det inte var en prioritering. Det hade gjort att man inte längre behövde gå in och ändra i routern för att lägga till nya routes och hade bättre följt Open-Closed principen. Däremot gav det också en till ny fördel med att vi hade en central app som kunde hantera skapandet av scopes och tillsammans med att jag 
+Jag är inte helt nöjd med hur HandleAuth är en del av router, men jag hade inte tid över till att fundera ut ett sätt att kunna registrera middlewares. Hade jag haft lite mer tid hade jag brutit ut routeregistreringen  till en egen metod, som hade gått relativt snabbt att göra, bara att det inte var en prioritering. Det hade gjort att man inte längre behövde gå in och ändra i routern för att lägga till nya routes och hade bättre följt Open-Closed principen. Däremot gav det också en till ny fördel med att vi hade en central app som kunde hantera skapandet av scopes och tillsammans med att jag valde att bryta ut hämtandet av data ut till controllers så kunde jag ta full nytta av Dependency Injection. 
+
+```c#
+if (_routes.TryGetValue(request.GetType(), out Type? controllerType))
+{
+    var controller = (IPageController)scope.ServiceProvider.GetRequiredService(controllerType);
+    result = await controller.HandleRequest(request);
+}
+```
+Jag matchar typen av request till en typ av controller och sedan skapar jag en ny sådan controller som har en `HandleRequest(PageRequest request)` metod.
+
+Nu har jag löst de allra flesta problemen jag hade i den första lösningen. Routern har bara som ansvar att skapa en ny controller och skicka vidare requesten dit. Den behöver inte veta något om vad controllern gör med requesten. Den här centraliserade routingen gjorde också att jag kunde injicera en användare in i varje request och sida. Jag är inte helt nöjd med hur jag löste injiceringen till sidorna för det ledde till ett nytt problem.
+
+## Pages
+
+I originallösningen så såg Page-klassen ut ungefär så här:
+```c#
+internal abstract class Page
+{
+    public bool ShouldChangePage { get; set; }
+
+    public Page()
+    {
+    }
+
+    public abstract void Draw();
+    public abstract void HandleInput();
+    public abstract ChangePageRequest? ChangePage();
+}
+```
+Det jag upptäckte när vi arbetade med vårt projekt då var dock hur enormt komplicerat många sidor blev just för att HandleInput och metoden som returnerade requesten var två olika metoder. Ett extremt förenklat exempel på hur det såg ut innan är:
+```c#
+    public char SelectedItem {get; set;}
+    public override ChangePageRequest? ChangePage()
+    {
+        switch (SelectedItem)
+        {
+            case 'C':
+                return new ChangePageRequest(...);
+        }
+    }
+    public override void HandleInput()
+    {
+        SelectedItem = Console.ReadKey().KeyChar;
+    }
+```
+Och det fungerade rätt bra när det var ett lågt antal saker och hantera, men till slut hade man olika lägen och (AddMode, DeleteMode, SelectMode) osv. Koden blev extremt rörig. Jag gjorde en mindre ändring som blev en väldigt stor räddning på slutet av projektet och gjorde att jag kunde jobba mycket snabbare och det var att lägga till ett fält `ChangePageRequest request` på de sista sidorna jag skapade. Det gjorde att ovanstående kod kunde skrivas om till:
+```c#
+    public override ChangePageRequest? ChangePage()
+    private ChangePageRequest request;
+    {
+        return request;
+    }
+    public override void HandleInput()
+    {
+        input = Console.ReadKey().KeyChar;
+        switch (SelectedItem)
+        {
+            case 'C':
+                request = new ChangePageRequest(...);
+        }
+    }
+```
+
+I det här simpla fallet är det kanske inte jättestor skillnad, men det förenklade koden något enormt när man väl fick en mer komplicerad inputhantering. Och I min slutgiltiga version så såg Page-klassen ut så här:
+```c#
+internal abstract class Page
+{
+    public UserDto? User { get; set; }
+    public abstract void Draw();
+    public abstract PageRequest? Update();
+    public virtual void Init() { }
+}
+```
+Jag slog ihop ChangePage och HandleInput till en och samma 
