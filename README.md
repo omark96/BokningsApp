@@ -175,4 +175,61 @@ internal abstract class Page
     public virtual void Init() { }
 }
 ```
-Jag slog ihop ChangePage och HandleInput till en och samma 
+Jag slog ihop ChangePage och HandleInput till en och samma klass och jag gillade att arbeta med det här otroligt mycket mer. Däremot så var jag tvungen att lägga till en ny metod för Init(). Från början hade jag bara som mål att göra klart uppgiften, så jag hade inga tankar på att lägga in någon form av auth, men ändrade mig senare. Det gjorde att jag nu behövde ett sätt att lägga in en användare i varje sida som skapas för att kunna använda det för att bestämma vad som visas och så vidare. Däremot ville jag inte ändra så att varje sida behövde ta emot en användare i sin konstruktor, så lösningen jag bestämde mig för var att helt enkelt bara sätta användaren för varje sida som en controller returnerade
+
+```c#
+if (result is PageResult pageResult)
+{
+    Page page = pageResult.Page;
+    page.User = _user;
+    page.Init();
+    return page;
+}
+```
+
+Det här var dock ändringen som gjorde att jag behövde en init metod för att kunna bestämma vad som ritas upp på skärmen beroende på en användares roll. Här är ett exempel från huvudmenyn som visar olika saker beroende på användarens roll:
+
+```c#
+public override void Init()
+{
+    List<NavOption> navOptions = new();
+
+    if (User == null)
+    {
+        navOptions.Add(new NavOption("Login", new LoginPageRequest()));
+        navOptions.Add(new NavOption("Register", new RegisterPageRequest()));
+    }
+    else
+    {
+        navOptions.Add(new NavOption("Go to bookings", new DisplayBookingsRequest()));
+        navOptions.Add(new NavOption("Display your bookings", new DisplayUserBookingsRequest()));
+        if (User.Role == UserRole.Admin)
+        {
+            navOptions.Add(new NavOption("Admin", new AdminMenuRequest()));
+        }
+        navOptions.Add(new NavOption("Logout", new LogoutPageRequest()));
+    }
+    Menu = new NavMenu(navOptions);
+}
+```
+Init metoden behövdes för att jag inte hade tillgång till användaren när sidan konstruerades. Men så här i efterhand är jag nöjd med lösningen också för att det delar på skapandet av vyn, som tar emot datan som behövs och Init som tar hand om att skapa de menyer osv som behövs.
+
+## Skulle jag rekommendera den här strukturen?
+
+På presentationen fick jag frågan om jag skulle rekommendera den här strukturen till någon annan och mitt svar var och förblir **nej***.
+
+Det var extremt jobbigt att arbeta med och jag tror att det hela kommer tillbaks till något som jag anser att Clean/Onion Architecture inte sätter nog med värde på och det är [Locality of Behaviour](https://htmx.org/essays/locality-of-behaviour/).
+
+Om vi tar ett exempel med att skapa en ny query så är detta sakerna jag behöver ändra:
+- En ny query-sida
+- En ny query-request
+- Registrera routen
+- Skapa en ny kontroller/Registrera i en existerande
+- Skapa metoden för att hantera requesten i kontrollern
+- Skapa servicemetoden
+- Skapa relevanta metoder i repositoryt
+- Skapa en ny DTO för att överföra datan
+
+Det är en feature och jag är inne i 8 olika filer. Jag hade enormt stort problem med att hålla koll på var jag är och var jag jobbade med. En del av allt det här hade definitivt kunnat förenklas genom att använda ett mer passande bibliotek och inte göra allt för hand. T.ex. Mediatr, men just det biblioteket som var en inspiration leder till det som jag anser och det är att Onion Architecture inte är en bra lösning. Mitt program är nog ett av de mest utökbara projekten jag har skrivit. Det är definitivt inte något jag hade släppt eller så, men överlag har jag arbetat med att försöka hålla mig till Onion, Solid, Clean Code (även om jag ofta prioriterar just LoB i många metoder) och har kommit fram till att jag inte gillar det. Personligen hade jag i alla projekt jag väljer att göra valt att använda Vertical Slices istället. Det är närmare så jag jobbat tidigare innan jag en visste vad det hette.
+
+Istället för att behöva hoppa runt i 8 olika filer för att skapa en ny sida hade det allra mesta kunnat förenklas ner till en eller två filer per feature. Jag personligen resonerar betydligt mer med att använda Features som sin separation of concern. Jag köper inte förderlarna med Onion Architecture, men kommer ju självklart att arbeta utefter hur företagen har organiserat sina projekt och jag behöver lägga en enorm asterisk på att jag inte har erfarenhet av att jobba i större arbetslag med kod som har funnits med i evigheter. Det är mycket möjligt att de problem som Onion löser är problem som jag helt enkelt inte har i mina egna projekt, så jag får alla nackdelar och väldigt få av fördelarna. Överlag var det här projektet väldigt lärorikt och tror jag hade kunnat få till väldigt mycket mer om jag inte hade haft förhinder som gjorde att jag inte kunde starta på riktigt förrän på måndagen.
